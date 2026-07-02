@@ -1,0 +1,230 @@
+# Подключаем модуль turtle
+import turtle
+import random
+
+# Настройка экрана
+screen = turtle.Screen()
+screen.title("Авторы: Тантаков Артём и Чернов Антон (245 группа)")
+screen.bgcolor("lightblue")
+screen.setup(width=800, height=700)
+
+#==============================
+# 1. СОЗДАНИЕ ОБЪЕКТА СОЛНЦА
+#==============================
+
+sun = turtle.Turtle()
+sun.speed(0)
+
+# Переменные-константы
+SUN_COLOR = "orange"
+SUN_WIDTH = 6
+SUN_RAYS = 16
+SUN_CIRCLE = 60
+SUN_FORWARD = 90
+
+# Функция рисования солнца
+def draw_sun(x, y):
+    sun.color(SUN_COLOR)
+    sun.width(SUN_WIDTH)
+
+    # Рисуем лучи из точки (x, y)
+    for i in range(SUN_RAYS):
+        sun.penup()
+        sun.goto(x, y) # Используем параметры x и y
+        sun.pendown()
+        sun.setheading(i * 22.5)
+        sun.forward(SUN_FORWARD)
+
+    # Рисуем круг по центру
+    sun.width(1)
+    sun.hideturtle()
+
+    sun.penup()
+    sun.goto(x, y - SUN_CIRCLE)
+    sun.setheading(0)
+    sun.pendown()
+
+    sun.color("yellow")
+    sun.begin_fill()
+    sun.circle(SUN_CIRCLE)
+    sun.end_fill()
+
+# Рисуем солнце
+draw_sun(300, 250) 
+
+#==============================
+# 2. СОЗДАНИЕ ОБЪЕКТА ОБЛАКА
+#==============================
+CLOUD_COLOR = "white"
+
+cloud = turtle.Turtle()
+cloud.speed(0)
+cloud.hideturtle()
+
+# Функция рисования облака
+def draw_cloud(x, y):
+    
+    cloud.color(CLOUD_COLOR)
+    
+    coords = [
+        (0, 10, 40),          # Центральный круг
+        (-30, 10, 30),       # Левый верхний
+        (30, 10, 30),        # Правый верхний
+        (-50, -10, 25),      # Крайний левый
+        (50, -10, 25),       # Крайний правый
+        (0, -20, 35)         # Нижний
+    ]
+
+    for dx, dy, r in coords:
+        cloud.penup()
+        cloud.setheading(0)
+        cloud.goto(x + dx, (y + dy) - r)
+        cloud.pendown()
+        cloud.begin_fill()
+        cloud.circle(r)
+        cloud.end_fill()
+
+# Рисуем 3 облака
+draw_cloud(-300, 250)
+draw_cloud(-100, 200)
+draw_cloud(100, 225)
+
+#==============================
+# 3. СОЗДАНИЕ ОБЪЕКТА ЦВЕТКА
+#==============================
+
+flower = turtle.Turtle()
+flower.speed(0)
+flower.hideturtle()
+
+# Переменные-константы
+STEM_LENGTH = 120
+PETAL_COUNT = 8
+PETAL_RADIUS = 30
+CENTER_RADIUS = 20
+STEM_WIDTH = 4
+
+STEM_COLOR = "darkgreen"
+CENTER_COLOR = "yellow"
+
+# Функция рисования цветка
+def draw_flower(x, y, PETAL_COLOR):
+    flower.color(STEM_COLOR)
+    flower.width(STEM_WIDTH)
+    flower.penup()
+    flower.goto(x, y)
+    flower.pendown()
+    flower.setheading(90)
+    flower.forward(STEM_LENGTH)
+    flower.width(1)
+    flower.color(PETAL_COLOR)
+
+    for i in range(PETAL_COUNT):
+        flower.penup()
+        flower.goto(x, y+120)
+        flower.pendown()
+        flower.setheading(i * 45)
+        flower.begin_fill()
+        flower.circle(PETAL_RADIUS, 180)
+        flower.circle(PETAL_RADIUS   , 180)
+        flower.end_fill()
+    flower.penup()
+    flower.goto(x-15,  y+100)
+    flower.pendown()
+    flower.color(CENTER_COLOR)
+    flower.begin_fill()
+    flower.circle(CENTER_RADIUS)
+    flower.end_fill()
+
+# Рисуем 3 цветка
+draw_flower(-300,-350, "red")
+draw_flower(0, -350, "green")
+draw_flower(300, -350, "blue")
+
+#==============================
+# 4. СОЗДАНИЕ ОБЪЕКТА СЕРДЦА
+#==============================
+
+heart = turtle.Turtle()
+heart.speed(0)
+heart.hideturtle()
+
+HEART_COLOR = "red"
+
+# Функция рисования сердца
+def draw_heart(x, y):
+    
+    heart.penup()
+    heart.goto(x, y - 25)
+    heart.pendown()
+    heart.color(HEART_COLOR)
+    heart.begin_fill()
+    heart.setheading(140)
+    heart.forward(62)
+    heart.circle(-35, 200)
+    heart.setheading(60)
+    heart.circle(-35, 200)
+    heart.forward(62)
+    heart.end_fill()
+
+# Рисуем 2 сердца
+draw_heart(-230, 50)        # Левое
+draw_heart(230, 50)         # Правое
+
+#=============================
+# 5. СОЗДАНИЕ ОБЪЕКТА ТРАВЫ
+#=============================
+
+grass = turtle.Turtle()
+grass.speed(0)
+grass.hideturtle()
+
+# Переменные-константы
+GRASS_COLOR = "green"
+START_X = -440
+START_Y = -400
+DISTANCE_BETWEEN_LEAFLETS = 15
+BLADE_HEIGHT = 70
+BLADE_LENGTH = 15
+
+# Создание функции рисования травы (by Anton)
+def GRASS(BLADE_COUNT, START_X, GRASS_COLOR):
+    grass.color(GRASS_COLOR)
+    for BLADE_COUNT in range(55):
+        grass.penup()
+        grass.goto(START_X + BLADE_COUNT * random.randint(DISTANCE_BETWEEN_LEAFLETS, DISTANCE_BETWEEN_LEAFLETS + 5), START_Y)
+        grass.pendown()
+        d = 1 if BLADE_COUNT % 2 == 0 else -1
+        grass.setheading(75 + (BLADE_COUNT % 5) * 10)
+        grass.width(3 - (BLADE_COUNT % 2))
+        n = BLADE_HEIGHT + (BLADE_COUNT % 30)
+        for j in range(int(n / 10)):
+            grass.forward(random.randint(BLADE_LENGTH, BLADE_LENGTH + 5))
+            grass.left(5 * d)
+        grass.width(1)
+
+# Рисуем траву
+GRASS(BLADE_COUNT=None, START_X=START_X, GRASS_COLOR=GRASS_COLOR)
+
+# ===============================
+# 6. СОЗДАНИЕ ОБЪЕКТА НАДПИСЬ
+# ===============================
+
+inscription = turtle.Turtle()
+inscription.speed(0)
+inscription.hideturtle()
+
+def draw_text(x, y, TEXT_COLOR, WRITE_TEXT, ALIGN_TEXT, FONT_TEXT, MAIN_FONT_SIZE, STYLE_TEXT):
+    
+    inscription.penup()
+    inscription.goto(x, y)
+    inscription.pendown()
+    inscription.color(TEXT_COLOR)
+    inscription.write(WRITE_TEXT, align = ALIGN_TEXT, font = (FONT_TEXT, MAIN_FONT_SIZE, STYLE_TEXT))
+
+draw_text(0, 20, "purple", "С 8 марта!", "center", "Arial", 34, "bold")
+draw_text(0, -20, "black", "Дорогие женщины!", "center", "Arial", 24, "bold")
+draw_text(0, -55, "blue", "Пусть каждый день будет ярким!", "center", "Arial", 12, "bold")
+                                                            
+# Завершаем программу и оставляем окно открытым
+turtle.done()
